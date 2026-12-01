@@ -496,7 +496,7 @@ img{display:block;max-width:100%}
           </div>
           <div class="title-meta">
             <span><i class="dot"></i> 单人 · 生存模式</span>
-            <span>BUILD 1.64.0</span>
+            <span>BUILD 1.65.0</span>
             <span class="mute-link" data-action="mute">SOUND : ON</span>
           </div>
         </div>
@@ -1904,8 +1904,13 @@ img{display:block;max-width:100%}
   const NS = window.NS;
   const U = NS.U;
 
-  // Single-file builds inject an embedded path -> data URI map.
-  NS.assetSrc = (path) => (NS.EMBEDDED_ASSETS && NS.EMBEDDED_ASSETS[path]) || path;
+  // Single-file builds inject an embedded path -> data URI map.  Folder builds
+  // may ship the same artwork as .webp to stay inside GitHub's upload limits.
+  NS.assetSrc = (path) => {
+    if (NS.EMBEDDED_ASSETS && NS.EMBEDDED_ASSETS[path]) return NS.EMBEDDED_ASSETS[path];
+    if (NS.WEBP_ASSETS && /\.png$/i.test(path)) return path.replace(/\.png$/i, '.webp');
+    return path;
+  };
 
   class AssetBank {
     constructor() {
@@ -3692,11 +3697,13 @@ img{display:block;max-width:100%}
       this._updateGuard(dt);
       this._updateDash(dt);
       this._updateMelee(dt);
-      this._updateUlt(dt);
 
       if (!this.dash) {
         this._physics(dt);
       }
+      // Fire after movement so the beam starts at the rendered position even
+      // when a heavy scene drops the frame rate.
+      this._updateUlt(dt);
       if (this.onGround) this.airJumps = 1;
       this.runT += dt;
       if (this.onGround && !this.crouching && Math.abs(this.vx) > 20) {

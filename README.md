@@ -8,7 +8,8 @@
 
 ## Download
 
-The complete offline package is available on the [Releases](https://github.com/Grave067/A-i-make-twod-shootgames/releases) page.
+- [Web single-file package](https://github.com/Grave067/A-i-make-twod-shootgames/raw/main/NightSakura_Web_v1.65.0.zip)
+- [Folder version](https://github.com/Grave067/A-i-make-twod-shootgames/raw/main/NightSakura_Folder_v1.65.0.zip)
 
 ## Ground Combat
 
